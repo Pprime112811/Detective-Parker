@@ -6,248 +6,322 @@
 <title>Detective Parker</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#080d1b;
+color:#f5f7ff;
+min-height:100vh;
 }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #0b1020;
-  color: #f5f7ff;
-  min-height: 100vh;
+button{
+border:0;
+border-radius:12px;
+padding:12px 16px;
+font-weight:bold;
+cursor:pointer;
 }
 
-button {
-  cursor: pointer;
-  border: 0;
-  border-radius: 12px;
-  padding: 12px 18px;
-  font-weight: 700;
+button:disabled{
+cursor:not-allowed;
 }
 
-.app {
-  max-width: 1100px;
-  margin: auto;
-  padding: 24px;
+.app{
+width:min(1150px,94%);
+margin:auto;
+padding:25px 0 50px;
 }
 
-.hero {
-  padding: 30px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #18244a, #10162d);
-  margin-bottom: 22px;
+.hero{
+background:linear-gradient(135deg,#172a59,#10172e);
+border:1px solid #30446f;
+border-radius:25px;
+padding:28px;
+margin-bottom:20px;
+box-shadow:0 15px 40px #0005;
 }
 
-h1 {
-  font-size: 42px;
-  margin: 0 0 8px;
+.logo{
+font-size:46px;
+margin:0;
 }
 
-.subtitle {
-  color: #aeb9d8;
+.subtitle{
+color:#aebbdc;
+margin-top:8px;
 }
 
-.stats {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 20px;
+.stats{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:20px;
 }
 
-.stat {
-  background: #ffffff12;
-  padding: 10px 14px;
-  border-radius: 12px;
+.stat{
+background:#ffffff12;
+padding:10px 15px;
+border-radius:12px;
 }
 
-.tabs {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
+.tabs{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-bottom:20px;
 }
 
-.tabs button {
-  background: #202b4d;
-  color: white;
+.tabs button{
+background:#202c4b;
+color:white;
 }
 
-.tabs button.active {
-  background: #4f7cff;
+.tabs button.active{
+background:#4d79ff;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
+.case-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:16px;
 }
 
-.card {
-  background: #151d35;
-  border: 1px solid #2a3658;
-  border-radius: 18px;
-  padding: 18px;
+.card{
+background:#131b31;
+border:1px solid #29375a;
+border-radius:18px;
+padding:20px;
+transition:.2s;
 }
 
-.locked {
-  opacity: 0.5;
+.card:hover{
+transform:translateY(-3px);
 }
 
-.card h3 {
-  margin: 0 0 8px;
+.locked{
+opacity:.55;
 }
 
-.difficulty {
-  font-size: 13px;
-  color: #9db2e9;
+.case-number{
+font-size:13px;
+color:#8fa9e8;
+font-weight:bold;
 }
 
-.play {
-  background: #4f7cff;
-  color: white;
-  margin-top: 14px;
+.case-title{
+font-size:21px;
+margin:8px 0;
 }
 
-.locked .play {
-  background: #39425b;
+.difficulty{
+font-size:13px;
+color:#a9b7d8;
 }
 
-.hidden {
-  display: none;
+.play{
+background:#4d79ff;
+color:white;
+margin-top:12px;
+width:100%;
 }
 
-.back {
-  background: #293552;
-  color: white;
-  margin-bottom: 16px;
+.locked .play{
+background:#39445d;
 }
 
-.case-layout {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 18px;
+.panel{
+background:#131b31;
+border:1px solid #29375a;
+border-radius:18px;
+padding:18px;
+margin-bottom:18px;
 }
 
-.panel {
-  background: #151d35;
-  border: 1px solid #2a3658;
-  border-radius: 18px;
-  padding: 18px;
+.hidden{
+display:none!important;
 }
 
-.suspect {
-  display: block;
-  width: 100%;
-  text-align: left;
-  background: #202b4d;
-  color: white;
-  margin: 8px 0;
+.back{
+background:#293653;
+color:white;
+margin-bottom:15px;
 }
 
-.suspect:hover {
-  background: #2c3b66;
+.case-layout{
+display:grid;
+grid-template-columns:320px 1fr;
+gap:18px;
 }
 
-.chat {
-  height: 420px;
-  overflow: auto;
-  background: #0d1427;
-  border-radius: 14px;
-  padding: 14px;
+.suspect{
+display:block;
+width:100%;
+background:#202c4b;
+color:white;
+text-align:left;
+margin:8px 0;
 }
 
-.msg {
-  margin: 10px 0;
-  padding: 11px 13px;
-  border-radius: 12px;
-  max-width: 90%;
+.suspect:hover{
+background:#31436d;
 }
 
-.you {
-  margin-left: auto;
-  background: #3159bb;
+.suspect.selected{
+background:#4d79ff;
 }
 
-.npc {
-  background: #27324f;
+.evidence{
+background:#202c4b;
+border-radius:12px;
+padding:12px;
+margin:8px 0;
 }
 
-.system {
-  background: #372e4f;
-  color: #e6d9ff;
+.chat{
+height:430px;
+overflow-y:auto;
+background:#080e1e;
+border-radius:14px;
+padding:15px;
+border:1px solid #202c48;
 }
 
-.inputrow {
-  display: flex;
-  gap: 8px;
-  margin-top: 12px;
+.msg{
+padding:11px 13px;
+border-radius:13px;
+margin:9px 0;
+max-width:88%;
+line-height:1.45;
 }
 
-.inputrow input {
-  flex: 1;
-  padding: 13px;
-  border-radius: 12px;
-  border: 1px solid #344267;
-  background: #0d1427;
-  color: white;
+.msg.you{
+background:#315bc0;
+margin-left:auto;
 }
 
-.inputrow button {
-  background: #4f7cff;
-  color: white;
+.msg.npc{
+background:#263351;
 }
 
-.evidence {
-  padding: 10px;
-  border-radius: 10px;
-  background: #202b4d;
-  margin: 8px 0;
+.msg.system{
+background:#382e54;
+color:#e7ddff;
+max-width:100%;
 }
 
-.danger {
-  background: #8d3548;
+.input-row{
+display:flex;
+gap:8px;
+margin-top:10px;
 }
 
-.success {
-  background: #2f7d58;
+.input-row input{
+flex:1;
+min-width:0;
+padding:13px;
+border-radius:12px;
+border:1px solid #354467;
+background:#090f20;
+color:white;
+outline:none;
 }
 
-.modal {
-  position: fixed;
-  inset: 0;
-  background: #000b;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+.ask{
+background:#4d79ff;
+color:white;
 }
 
-.modalbox {
-  max-width: 550px;
-  background: #151d35;
-  border: 1px solid #42547e;
-  border-radius: 20px;
-  padding: 24px;
+.accuse{
+width:100%;
+background:#9b3c50;
+color:white;
+margin-top:10px;
 }
 
-.choice {
-  display: block;
-  width: 100%;
-  margin: 8px 0;
-  background: #273554;
-  color: white;
-  text-align: left;
+.small{
+font-size:13px;
+color:#aab7d4;
 }
 
-@media (max-width: 750px) {
-  .case-layout {
-    grid-template-columns: 1fr;
-  }
+.evidence-found{
+border-left:4px solid #4d79ff;
+}
 
-  h1 {
-    font-size: 32px;
-  }
+.modal{
+position:fixed;
+inset:0;
+background:#000b;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+z-index:50;
+}
+
+.modal-box{
+width:min(600px,100%);
+background:#131b31;
+border:1px solid #40547d;
+border-radius:20px;
+padding:25px;
+box-shadow:0 20px 60px #000;
+}
+
+.choice{
+display:block;
+width:100%;
+background:#253454;
+color:white;
+text-align:left;
+margin:9px 0;
+}
+
+.choice:hover{
+background:#344a78;
+}
+
+.success{
+background:#287a55;
+}
+
+.danger{
+background:#963b4e;
+}
+
+.progress{
+height:9px;
+background:#202c47;
+border-radius:20px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.progress-bar{
+height:100%;
+background:#4d79ff;
+width:0%;
+}
+
+@media(max-width:750px){
+
+.logo{
+font-size:34px;
+}
+
+.case-layout{
+grid-template-columns:1fr;
+}
+
+.chat{
+height:350px;
+}
+
+.app{
+width:94%;
+}
+
 }
 </style>
 </head>
@@ -256,1310 +330,1796 @@ h1 {
 
 <div class="app">
 
-  <div class="hero">
-    <h1>🕵️ Detective Parker</h1>
+<div class="hero">
 
-    <div class="subtitle">
-      Every case has a secret. Can you uncover it?
-    </div>
+<h1 class="logo">🕵️ Detective Parker</h1>
 
-    <div class="stats">
+<div class="subtitle">
+Every case has a secret. Can you uncover it?
+</div>
 
-      <div class="stat">
-        🏆 Solved:
-        <b id="solved">0</b>
-      </div>
+<div class="stats">
 
-      <div class="stat">
-        ⭐ XP:
-        <b id="xp">0</b>
-      </div>
+<div class="stat">
+🏆 Cases:
+<b id="solvedCount">0</b>
+</div>
 
-      <div class="stat">
-        🔓 Unlocked:
-        <b id="unlocked">1</b>
-      </div>
+<div class="stat">
+⭐ XP:
+<b id="xpCount">0</b>
+</div>
 
-    </div>
-  </div>
+<div class="stat">
+🔓 Unlocked:
+<b id="unlockedCount">1</b>
+</div>
 
+<div class="stat">
+🎖️ Rank:
+<b id="rankText">Rookie</b>
+</div>
 
-  <div id="library">
-
-    <div class="tabs">
-
-      <button
-        class="active"
-        onclick="showTab('cases',this)">
-        🗂️ Case Files
-      </button>
-
-      <button
-        onclick="showTab('achievements',this)">
-        🏆 Achievements
-      </button>
-
-      <button
-        onclick="showTab('profile',this)">
-        📊 Detective Profile
-      </button>
-
-    </div>
-
-
-    <section id="cases"></section>
-
-
-    <section
-      id="achievements"
-      class="hidden">
-    </section>
-
-
-    <section
-      id="profile"
-      class="hidden">
-    </section>
-
-  </div>
-
-
-  <div
-    id="investigation"
-    class="hidden">
-
-    <button
-      class="back"
-      onclick="backToLibrary()">
-      ← Case Files
-    </button>
-
-
-    <div class="hero">
-
-      <h1 id="caseTitle"></h1>
-
-      <div
-        id="caseDesc"
-        class="subtitle">
-      </div>
-
-    </div>
-
-
-    <div class="case-layout">
-
-      <div>
-
-        <div class="panel">
-
-          <h3>👥 Suspects</h3>
-
-          <div id="suspects"></div>
-
-        </div>
-
-
-        <div
-          class="panel"
-          style="margin-top:18px">
-
-          <h3>🔎 Evidence</h3>
-
-          <div id="evidence"></div>
-
-        </div>
-
-      </div>
-
-
-      <div class="panel">
-
-        <div
-          id="chat"
-          class="chat">
-        </div>
-
-
-        <div class="inputrow">
-
-          <input
-            id="question"
-            placeholder="Ask a question..."
-            onkeydown="if(event.key==='Enter')ask()">
-
-          <button onclick="ask()">
-            Ask
-          </button>
-
-        </div>
-
-
-        <div class="inputrow">
-
-          <button
-            style="flex:1;background:#8d3548;color:white"
-            onclick="accuse()">
-
-            ⚠️ Make Final Accusation
-
-          </button>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
+</div>
 
 </div>
 
 
-<div
-  id="modal"
-  class="hidden modal">
+<div id="library">
 
-  <div
-    class="modalbox"
-    id="modalbox">
-  </div>
+<div class="tabs">
+
+<button class="active" onclick="showTab('cases',this)">
+🗂️ Case Files
+</button>
+
+<button onclick="showTab('achievements',this)">
+🏆 Achievements
+</button>
+
+<button onclick="showTab('profile',this)">
+📊 Detective Profile
+</button>
+
+</div>
+
+
+<section id="cases"></section>
+
+
+<section id="achievements" class="hidden"></section>
+
+
+<section id="profile" class="hidden"></section>
+
+</div>
+
+
+<div id="investigation" class="hidden">
+
+<button class="back" onclick="backToCases()">
+← Case Files
+</button>
+
+<div class="hero">
+
+<h1 id="caseTitle"></h1>
+
+<div class="subtitle" id="caseDescription"></div>
+
+</div>
+
+
+<div class="case-layout">
+
+<div>
+
+<div class="panel">
+
+<h3>👥 Suspects</h3>
+
+<div id="suspects"></div>
+
+</div>
+
+
+<div class="panel">
+
+<h3>🔎 Evidence</h3>
+
+<div id="evidence"></div>
+
+</div>
+
+
+<div class="panel">
+
+<h3>📋 Case Progress</h3>
+
+<div class="small">
+Evidence discovered
+</div>
+
+<div class="progress">
+
+<div id="evidenceProgress" class="progress-bar"></div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="panel">
+
+<div id="chat" class="chat"></div>
+
+
+<div class="input-row">
+
+<input
+id="questionInput"
+placeholder="Ask your question..."
+onkeydown="if(event.key==='Enter')askQuestion()">
+
+<button class="ask" onclick="askQuestion()">
+Ask
+</button>
+
+</div>
+
+
+<button class="accuse" onclick="makeAccusation()">
+⚠️ Make Final Accusation
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div id="modal" class="modal hidden">
+
+<div id="modalBox" class="modal-box"></div>
 
 </div>
 
 
 <script>
 
+/* =========================
+   GAME DATA
+========================= */
+
 const cases = [
 
-  {
-    id: 1,
-
-    title: "The Missing Phone",
-
-    diff: "🟢 Rookie",
-
-    desc:
-      "A phone disappears. Six people have different stories. Find the truth.",
-
-    suspects: [
-      "Alex",
-      "Maya",
-      "Jordan",
-      "Riley",
-      "Cameron",
-      "Taylor"
-    ],
-
-    evidence: [
-      "Coffee table",
-      "Phone notification",
-      "Conflicting timelines"
-    ],
-
-    culprit: "Riley",
-
-    solution:
-      "Riley took Jordan's phone after handling it, then tried to make the situation look suspicious.",
-
-    facts: [
-
-      [
-        "Maya",
-        "I was looking around the living room before going upstairs. I saw the phone on the table."
-      ],
-
-      [
-        "Riley",
-        "I picked it up when it buzzed. I put it back down."
-      ],
-
-      [
-        "Cameron",
-        "I was around the living room and later went toward the kitchen."
-      ],
-
-      [
-        "Jordan",
-        "The phone belongs to me. I left it on the coffee table."
-      ],
-
-      [
-        "Alex",
-        "I was mostly elsewhere and didn't take it."
-      ],
-
-      [
-        "Taylor",
-        "I wasn't near the phone when it disappeared."
-      ]
-
-    ]
-
-  },
-
-
-  {
-    id: 2,
-
-    title: "The Open Door",
-
-    diff: "🟢 Rookie",
-
-    desc:
-      "A back door keeps changing from open to closed. Reconstruct the timeline.",
-
-    suspects: [
-      "Alex",
-      "Maya",
-      "Jordan",
-      "Riley",
-      "Cameron",
-      "Taylor"
-    ],
-
-    evidence: [
-      "Back-door timeline",
-      "Garage",
-      "Water bottle",
-      "Clock"
-    ],
-
-    culprit: "Riley",
-
-    solution:
-      "Riley's trips to the garage explain the door opening and being left open.",
-
-    facts: [
-
-      [
-        "Alex",
-        "I was in the kitchen and later went toward the garage."
-      ],
-
-      [
-        "Maya",
-        "I was upstairs during part of the window and heard the door."
-      ],
-
-      [
-        "Jordan",
-        "I noticed the door open later."
-      ],
-
-      [
-        "Riley",
-        "I went to the garage for my helmet and water bottle."
-      ],
-
-      [
-        "Cameron",
-        "I closed the door at one point because of a draft."
-      ],
-
-      [
-        "Taylor",
-        "I used the back door earlier."
-      ]
-
-    ]
-
-  },
-
-
-  {
-    id: 3,
-
-    title: "The Vanished Backpack",
-
-    diff: "🟡 Detective",
-
-    desc:
-      "A backpack disappears between two activities. Someone's timeline has a hole.",
-
-    suspects: [
-      "Alex",
-      "Maya",
-      "Jordan",
-      "Riley",
-      "Cameron",
-      "Taylor"
-    ],
-
-    evidence: [
-      "Locker key",
-      "Hallway camera gap",
-      "Backpack tag",
-      "Receipt"
-    ],
-
-    culprit: "Cameron",
-
-    solution:
-      "Cameron moved the backpack while trying to hide a mistake, then gave a misleading timeline.",
-
-    facts: [
-
-      [
-        "Alex",
-        "I was near the lockers first, then went to the gym."
-      ],
-
-      [
-        "Maya",
-        "I saw the backpack before I went upstairs."
-      ],
-
-      [
-        "Jordan",
-        "I was in the gym during most of the window."
-      ],
-
-      [
-        "Riley",
-        "I passed through the hallway once."
-      ],
-
-      [
-        "Cameron",
-        "I stayed near the gym the entire time."
-      ],
-
-      [
-        "Taylor",
-        "I saw someone carrying a bag near the hallway."
-      ]
-
-    ]
-
-  },
-
-
-  {
-    id: 4,
-
-    title: "The Anonymous Text",
-
-    diff: "🟡 Detective",
-
-    desc:
-      "Someone receives a strange text, but nobody admits sending it.",
-
-    suspects: [
-      "Alex",
-      "Maya",
-      "Jordan",
-      "Riley",
-      "Cameron",
-      "Taylor"
-    ],
-
-    evidence: [
-      "Text timestamp",
-      "Wi-Fi log",
-      "Phone battery",
-      "Deleted notification"
-    ],
-
-    culprit: "Maya",
-
-    solution:
-      "Maya sent the message and tried to make it look like it came from someone else.",
-
-    facts: [
-
-      [
-        "Alex",
-        "I didn't send any messages during the window."
-      ],
-
-      [
-        "Maya",
-        "I barely used my phone that afternoon."
-      ],
-
-      [
-        "Jordan",
-        "I received the anonymous text at 4:12."
-      ],
-
-      [
-        "Riley",
-        "I was with Cameron around then."
-      ],
-
-      [
-        "Cameron",
-        "I saw Maya using a phone briefly."
-      ],
-
-      [
-        "Taylor",
-        "I wasn't involved."
-      ]
-
-    ]
-
-  },
-
-
-  {
-    id: 5,
-
-    title: "The Missing Key",
-
-    diff: "🟡 Detective",
-
-    desc:
-      "A key vanishes from a hook. Six people had reasons to be nearby.",
-
-    suspects: [
-      "Alex",
-      "Maya",
-      "Jordan",
-      "Riley",
-      "Cameron",
-      "Taylor"
-    ],
-
-    evidence: [
-      "Key hook",
-      "Mud",
-      "Coat pocket",
-      "Door log"
-    ],
-
-    culprit: "Taylor",
-
-    solution:
-      "Taylor moved the key while coming in from outside and forgot where it was placed.",
-
-    facts: [
-
-      [
-        "Alex",
-        "I was cooking."
-      ],
-
-      [
-        "Maya",
-        "I was upstairs."
-      ],
-
-      [
-        "Jordan",
-        "I went outside briefly."
-      ],
-
-      [
-        "Riley",
-        "I was in the garage."
-      ],
-
-      [
-        "Cameron",
-        "I was reading in the living room."
-      ],
-
-      [
-        "Taylor",
-        "I came in from outside and used the entryway."
-      ]
-
-    ]
-
-  }
+{
+id:1,
+title:"The Missing Phone",
+difficulty:"🟢 Rookie",
+description:"A phone disappears from a table. Six people were nearby. Find out what happened.",
+culprit:"Riley",
+solution:"Riley picked up Jordan's phone and later tried to make the situation look suspicious.",
+evidence:[
+"Phone was last seen on the coffee table.",
+"Someone heard the phone notification.",
+"Riley admits touching the phone.",
+"Several timelines overlap."
+],
+facts:{
+Alex:"I wasn't near the phone when it disappeared.",
+Maya:"I saw the phone on the table before I went upstairs.",
+Jordan:"It's my phone. I left it on the coffee table.",
+Riley:"I picked it up when it buzzed, but I put it back.",
+Cameron:"I was near the living room before heading toward the kitchen.",
+Taylor:"I wasn't near the phone."
+}
+},
+
+{
+id:2,
+title:"The Open Door",
+difficulty:"🟢 Rookie",
+description:"A back door was found open. Several people used it during the afternoon.",
+culprit:"Riley",
+solution:"Riley went to the garage for a helmet and later returned for a water bottle. The door was left open during the second trip.",
+evidence:[
+"Back door was open.",
+"Riley went to the garage.",
+"A water bottle was left outside.",
+"Cameron says he closed the door once.",
+"The door was later open again."
+],
+facts:{
+Alex:"I was in the kitchen and later went toward the garage.",
+Maya:"I was upstairs and heard the back door.",
+Jordan:"I noticed the door open later.",
+Riley:"I went to the garage for my helmet and water bottle.",
+Cameron:"I closed the door because I felt a draft.",
+Taylor:"I used the back door earlier."
+}
+},
+
+{
+id:3,
+title:"The Vanished Backpack",
+difficulty:"🟢 Rookie",
+description:"A backpack disappears between the lockers and gym.",
+culprit:"Cameron",
+solution:"Cameron moved the backpack while trying to hide a mistake and then gave a misleading timeline.",
+evidence:[
+"Backpack was seen near lockers.",
+"Hallway camera has a short gap.",
+"A backpack tag was found nearby.",
+"Someone saw a bag in the hallway."
+],
+facts:{
+Alex:"I was near the lockers and then went to the gym.",
+Maya:"I saw the backpack before going upstairs.",
+Jordan:"I was in the gym most of the time.",
+Riley:"I passed through the hallway once.",
+Cameron:"I stayed near the gym the entire time.",
+Taylor:"I saw someone carrying a bag near the hallway."
+}
+},
+
+{
+id:4,
+title:"The Anonymous Text",
+difficulty:"🟢 Rookie",
+description:"Jordan receives an anonymous text. Nobody admits sending it.",
+culprit:"Maya",
+solution:"Maya sent the message and tried to make it look like someone else sent it.",
+evidence:[
+"Message arrived at 4:12.",
+"One phone was active around that time.",
+"A notification was deleted.",
+"The sender tried to hide their identity."
+],
+facts:{
+Alex:"I didn't send any messages during that time.",
+Maya:"I barely used my phone that afternoon.",
+Jordan:"I received the anonymous message at 4:12.",
+Riley:"I was with Cameron around then.",
+Cameron:"I saw Maya using a phone briefly.",
+Taylor:"I wasn't involved."
+}
+},
+
+{
+id:5,
+title:"The Missing Key",
+difficulty:"🟢 Rookie",
+description:"A key disappears from the entryway hook.",
+culprit:"Taylor",
+solution:"Taylor moved the key while coming inside from outside and forgot where they put it.",
+evidence:[
+"The key was on the entryway hook.",
+"Mud was found near the doorway.",
+"A coat pocket was checked.",
+"The door log shows someone entering."
+],
+facts:{
+Alex:"I was cooking.",
+Maya:"I was upstairs.",
+Jordan:"I went outside briefly.",
+Riley:"I was in the garage.",
+Cameron:"I was reading in the living room.",
+Taylor:"I came in from outside and used the entryway."
+}
+},
+
+{
+id:6,
+title:"The Strange Footprints",
+difficulty:"🟡 Detective",
+description:"Wet footprints appear in a hallway where nobody admits walking.",
+culprit:"Jordan",
+solution:"Jordan came inside after being outside and didn't realize the wet footprints were being left behind.",
+evidence:[
+"Wet footprints lead from the back door.",
+"The footprints stop near the hallway.",
+"Jordan had been outside.",
+"The bathroom floor was dry."
+],
+facts:{
+Alex:"I stayed inside.",
+Maya:"I was upstairs.",
+Jordan:"I had been outside earlier.",
+Riley:"I saw the footprints after they appeared.",
+Cameron:"I was in the kitchen.",
+Taylor:"I was in the living room."
+}
+},
+
+{
+id:7,
+title:"The Switched Bags",
+difficulty:"🟡 Detective",
+description:"Two identical bags are found in the wrong places.",
+culprit:"Alex",
+solution:"Alex accidentally switched the bags and didn't realize it until later.",
+evidence:[
+"Both bags look almost identical.",
+"One bag has a different keychain.",
+"A hallway witness saw someone carrying a bag.",
+"The bags were later switched back."
+],
+facts:{
+Alex:"I carried a bag through the hallway.",
+Maya:"My bag was where I left it originally.",
+Jordan:"I saw someone carrying a bag.",
+Riley:"I didn't touch either bag.",
+Cameron:"I noticed the bags looked identical.",
+Taylor:"I was nowhere near the bags."
+}
+},
+
+{
+id:8,
+title:"The Missing Headphones",
+difficulty:"🟡 Detective",
+description:"Headphones disappear after an argument.",
+culprit:"Riley",
+solution:"Riley took the headphones after an argument and hid them as payback.",
+evidence:[
+"Riley and Cameron argued.",
+"The headphones belonged to Riley.",
+"Cameron was accused of taking them.",
+"The headphones were later found hidden."
+],
+facts:{
+Alex:"I heard an argument.",
+Maya:"I wasn't part of the argument.",
+Jordan:"I saw Riley looking for the headphones.",
+Riley:"Cameron took my headphones first.",
+Cameron:"I didn't steal them.",
+Taylor:"I saw the two of them arguing."
+}
+},
+
+{
+id:9,
+title:"The Garage Mystery",
+difficulty:"🟡 Detective",
+description:"Something in the garage was moved, but nobody admits doing it.",
+culprit:"Cameron",
+solution:"Cameron moved the item while searching for something else.",
+evidence:[
+"Garage shelf was disturbed.",
+"An item was found on the floor.",
+"Cameron was seen nearby.",
+"Nobody else admits entering."
+],
+facts:{
+Alex:"I didn't enter the garage.",
+Maya:"I stayed inside.",
+Jordan:"I briefly walked past the garage.",
+Riley:"I was outside earlier.",
+Cameron:"I was near the garage looking for something.",
+Taylor:"I didn't go into the garage."
+}
+},
+
+{
+id:10,
+title:"The Locked Room",
+difficulty:"🟡 Detective",
+description:"A room is discovered locked even though nobody admits locking it.",
+culprit:"Taylor",
+solution:"Taylor closed the door while leaving and the automatic latch locked it.",
+evidence:[
+"The door locks automatically.",
+"Taylor was last seen leaving.",
+"The key was never used.",
+"The room was empty."
+],
+facts:{
+Alex:"I never entered the room.",
+Maya:"I was upstairs.",
+Jordan:"I was outside.",
+Riley:"I passed the room earlier.",
+Cameron:"I didn't touch the door.",
+Taylor:"I left the room shortly before it was found locked."
+}
+},
+
+{
+id:11,
+title:"The Perfect Alibi",
+difficulty:"🔴 Elite",
+description:"Everyone seems to have an alibi. One of them doesn't quite work.",
+culprit:"Maya",
+solution:"Maya's alibi depends on a time that was incorrectly remembered.",
+evidence:[
+"Clock timestamp.",
+"Two witnesses disagree.",
+"A message timestamp.",
+"A missing five-minute window."
+],
+facts:{
+Alex:"I remember seeing Maya shortly before the message.",
+Maya:"I was upstairs the entire time.",
+Jordan:"I was outside.",
+Riley:"I was with Cameron.",
+Cameron:"Riley was with me.",
+Taylor:"I passed through the hallway."
+}
+},
+
+{
+id:12,
+title:"The Contradicting Witnesses",
+difficulty:"🔴 Elite",
+description:"Two witnesses describe the same event differently.",
+culprit:"Cameron",
+solution:"Cameron's version changes when specific times are compared.",
+evidence:[
+"Two conflicting statements.",
+"A clock reading.",
+"A hallway sighting.",
+"A missing object."
+],
+facts:{
+Alex:"I saw Cameron near the hallway.",
+Maya:"I heard someone moving upstairs.",
+Jordan:"I was outside.",
+Riley:"I saw Cameron earlier.",
+Cameron:"I never went upstairs.",
+Taylor:"I was in the kitchen."
+}
+},
+
+{
+id:13,
+title:"The Disappearing Evidence",
+difficulty:"🔴 Elite",
+description:"An important piece of evidence disappears before anyone can examine it.",
+culprit:"Alex",
+solution:"Alex moved the evidence because they were worried it would reveal their mistake.",
+evidence:[
+"Evidence was on the desk.",
+"Alex was near the desk.",
+"Someone moved the evidence.",
+"The evidence was later found elsewhere."
+],
+facts:{
+Alex:"I didn't move anything.",
+Maya:"I saw Alex near the desk.",
+Jordan:"I wasn't near the desk.",
+Riley:"I saw the evidence earlier.",
+Cameron:"I didn't touch it.",
+Taylor:"I was outside."
+}
+},
+
+{
+id:14,
+title:"The False Timeline",
+difficulty:"🔴 Elite",
+description:"One person's timeline contains a gap that nobody noticed.",
+culprit:"Jordan",
+solution:"Jordan's timeline skips the exact period when the missing item disappeared.",
+evidence:[
+"Timeline gap.",
+"Door timestamp.",
+"Two witness statements.",
+"Missing item."
+],
+facts:{
+Alex:"My timeline is consistent.",
+Maya:"I saw Jordan earlier.",
+Jordan:"I was outside the whole time.",
+Riley:"I saw Jordan come inside.",
+Cameron:"I was upstairs.",
+Taylor:"I was in the kitchen."
+}
+},
+
+{
+id:15,
+title:"The Hidden Connection",
+difficulty:"🔴 Elite",
+description:"Two clues seem unrelated until you connect them.",
+culprit:"Riley",
+solution:"Riley's earlier argument explains why they had a reason to move the missing item.",
+evidence:[
+"Argument earlier that day.",
+"Missing item.",
+"Two matching timestamps.",
+"Hidden object."
+],
+facts:{
+Alex:"I heard Riley arguing earlier.",
+Maya:"I didn't see the argument.",
+Jordan:"Riley was upset earlier.",
+Riley:"The argument has nothing to do with this.",
+Cameron:"I was involved in the earlier argument.",
+Taylor:"I saw Riley leave afterward."
+}
+},
+
+{
+id:16,
+title:"The Double Bluff",
+difficulty:"⚫ Master",
+description:"One suspect deliberately gives a believable but misleading story.",
+culprit:"Cameron",
+solution:"Cameron's story is mostly true but leaves out the one action that matters.",
+evidence:[
+"Partial timeline.",
+"Missing detail.",
+"Two witness accounts.",
+"Object location."
+],
+facts:{
+Alex:"Cameron told me part of what happened.",
+Maya:"I noticed Cameron leave briefly.",
+Jordan:"I didn't see Cameron during the key moment.",
+Riley:"Cameron was around earlier.",
+Cameron:"My story is completely true.",
+Taylor:"I saw someone leave briefly."
+}
+},
+
+{
+id:17,
+title:"The Impossible Alibi",
+difficulty:"⚫ Master",
+description:"A suspect claims to have been somewhere that may have been impossible.",
+culprit:"Taylor",
+solution:"Taylor's alibi depends on a location that was inaccessible during the critical window.",
+evidence:[
+"Door log.",
+"Location timestamp.",
+"Two witness statements.",
+"Short time window."
+],
+facts:{
+Alex:"I was in the kitchen.",
+Maya:"I was upstairs.",
+Jordan:"I was outside.",
+Riley:"I saw Taylor earlier.",
+Cameron:"I didn't see Taylor in that area.",
+Taylor:"I was in the room the whole time."
+}
+},
+
+{
+id:18,
+title:"The Missing Five Minutes",
+difficulty:"⚫ Master",
+description:"Five minutes are missing from everyone's story.",
+culprit:"Maya",
+solution:"Maya's timeline places her in two locations that are too far apart to both be true.",
+evidence:[
+"Two clocks.",
+"Travel distance.",
+"Message timestamp.",
+"Camera gap."
+],
+facts:{
+Alex:"The kitchen clock was five minutes ahead.",
+Maya:"I was in the kitchen.",
+Jordan:"I saw Maya upstairs.",
+Riley:"I was outside.",
+Cameron:"I noticed the clock difference.",
+Taylor:"I passed through the hallway."
+}
+},
+
+{
+id:19,
+title:"Six Stories, One Truth",
+difficulty:"⚫ Master",
+description:"Every suspect gives a different piece of the puzzle.",
+culprit:"Alex",
+solution:"Alex's story only works if several other people's statements are ignored.",
+evidence:[
+"Six statements.",
+"Three timestamps.",
+"One object.",
+"One impossible location."
+],
+facts:{
+Alex:"Everyone else is remembering it wrong.",
+Maya:"I saw Alex near the object.",
+Jordan:"I saw Alex leave.",
+Riley:"I heard Alex mention it earlier.",
+Cameron:"Alex wasn't where they claimed.",
+Taylor:"I saw someone leave the room."
+}
+},
+
+{
+id:20,
+title:"The Case With No Evidence",
+difficulty:"⚫ Master",
+description:"There appears to be no evidence at all. You must build the case from interviews.",
+culprit:"Riley",
+solution:"Riley's statements contain the only direct contradiction when the witnesses are compared carefully.",
+evidence:[
+"Six interviews.",
+"Contradicting times.",
+"One unusual detail.",
+"No physical evidence."
+],
+facts:{
+Alex:"I remember the room being empty.",
+Maya:"I saw someone leave.",
+Jordan:"I didn't see anything unusual.",
+Riley:"I know exactly what happened.",
+Cameron:"Riley's story changed once.",
+Taylor:"I heard someone mention the missing item."
+}
+}
 
 ];
 
 
-let state =
-  JSON.parse(
-    localStorage.getItem("dp_save") ||
-    '{"solved":[],"xp":0}'
-  );
+/* =========================
+   SAVE DATA
+========================= */
+
+let saveData =
+JSON.parse(
+localStorage.getItem("detectiveParkerSave") ||
+'{"solved":[],"xp":0,"wrong":0,"achievements":[]}'
+);
+
+let currentCase = null;
+let selectedSuspect = null;
+let discoveredEvidence = [];
 
 
-let current = null;
+/* =========================
+   BASIC FUNCTIONS
+========================= */
 
-let selected = "";
+function saveGame(){
 
+localStorage.setItem(
+"detectiveParkerSave",
+JSON.stringify(saveData)
+);
 
-function save() {
-
-  localStorage.setItem(
-    "dp_save",
-    JSON.stringify(state)
-  );
-
-  updateStats();
-
-}
-
-
-function updateStats() {
-
-  document.getElementById("solved").textContent =
-    state.solved.length;
-
-  document.getElementById("xp").textContent =
-    state.xp;
-
-  document.getElementById("unlocked").textContent =
-    Math.min(
-      cases.length,
-      state.solved.length + 1
-    );
+updateStats();
 
 }
 
 
-function showTab(id, btn) {
+function getRank(){
 
-  [
-    "cases",
-    "achievements",
-    "profile"
-  ].forEach(
-    x =>
-      document
-        .getElementById(x)
-        .classList.add("hidden")
-  );
+if(saveData.solved.length >= 20)
+return "Legend";
 
+if(saveData.solved.length >= 15)
+return "Master Detective";
 
-  document
-    .getElementById(id)
-    .classList.remove("hidden");
+if(saveData.solved.length >= 10)
+return "Elite Detective";
 
+if(saveData.solved.length >= 5)
+return "Detective";
 
-  document
-    .querySelectorAll(".tabs button")
-    .forEach(
-      b =>
-        b.classList.remove("active")
-    );
+if(saveData.solved.length >= 1)
+return "Junior Detective";
 
-
-  btn.classList.add("active");
+return "Rookie";
 
 }
 
 
-function renderLibrary() {
+function updateStats(){
 
-  const el =
-    document.getElementById("cases");
+document.getElementById("solvedCount").textContent =
+saveData.solved.length;
 
-  el.innerHTML = "";
+document.getElementById("xpCount").textContent =
+saveData.xp;
 
+document.getElementById("unlockedCount").textContent =
+Math.min(
+cases.length,
+saveData.solved.length + 1
+);
 
-  cases.forEach(
-    (c, i) => {
-
-      const unlocked =
-        i === 0 ||
-        state.solved.includes(
-          cases[i - 1].id
-        );
-
-
-      const d =
-        document.createElement("div");
-
-
-      d.className =
-        "card " +
-        (!unlocked ? "locked" : "");
-
-
-      d.innerHTML = `
-
-        <h3>
-
-          ${
-            unlocked
-              ? "🔓"
-              : "🔒"
-          }
-
-          Case #${String(c.id).padStart(3,"0")}
-          — ${c.title}
-
-        </h3>
-
-
-        <div class="difficulty">
-          ${c.diff}
-        </div>
-
-
-        <p>
-
-          ${
-            unlocked
-              ? c.desc
-              : "Complete the previous case to unlock this one."
-          }
-
-        </p>
-
-
-        <button
-          class="play"
-          ${unlocked ? "" : "disabled"}
-          onclick="startCase(${c.id})">
-
-          ${
-            unlocked
-              ? "▶ Play Case"
-              : "🔒 Locked"
-          }
-
-        </button>
-
-      `;
-
-
-      el.appendChild(d);
-
-    }
-  );
-
-
-  document.getElementById("achievements")
-    .innerHTML = `
-
-      <div class="card">
-
-        <h2>🏆 Achievements</h2>
-
-        <p>
-
-          ${
-            state.solved.length >= 1
-              ? "✅"
-              : "🔒"
-          }
-
-          First Case
-
-        </p>
-
-
-        <p>
-
-          ${
-            state.solved.length >= 3
-              ? "✅"
-              : "🔒"
-          }
-
-          Three Solved
-
-        </p>
-
-
-        <p>
-
-          ${
-            state.solved.length >= 5
-              ? "✅"
-              : "🔒"
-          }
-
-          Case Master
-
-        </p>
-
-      </div>
-
-    `;
-
-
-  document.getElementById("profile")
-    .innerHTML = `
-
-      <div class="card">
-
-        <h2>📊 Detective Profile</h2>
-
-        <p>
-
-          <b>Rank:</b>
-
-          ${
-            state.solved.length >= 5
-              ? "Master Detective"
-              : state.solved.length >= 3
-              ? "Elite Detective"
-              : state.solved.length >= 1
-              ? "Detective"
-              : "Rookie"
-          }
-
-        </p>
-
-
-        <p>
-
-          <b>Cases solved:</b>
-          ${state.solved.length}
-
-        </p>
-
-
-        <p>
-
-          <b>XP:</b>
-          ${state.xp}
-
-        </p>
-
-      </div>
-
-    `;
-
-
-  updateStats();
+document.getElementById("rankText").textContent =
+getRank();
 
 }
 
 
-function startCase(id) {
+/* =========================
+   CASE LIBRARY
+========================= */
 
-  current =
-    cases.find(
-      c => c.id === id
-    );
+function renderCases(){
 
+const container =
+document.getElementById("cases");
 
-  selected = "";
+container.innerHTML =
+'<div class="case-grid"></div>';
 
-
-  document
-    .getElementById("library")
-    .classList.add("hidden");
-
-
-  document
-    .getElementById("investigation")
-    .classList.remove("hidden");
+const grid =
+container.querySelector(".case-grid");
 
 
-  document
-    .getElementById("caseTitle")
-    .textContent =
-      `🕵️ Case #${String(id).padStart(3,"0")} — ${current.title}`;
+cases.forEach((c,index)=>{
+
+const unlocked =
+index === 0 ||
+saveData.solved.includes(
+cases[index-1].id
+);
+
+const solved =
+saveData.solved.includes(c.id);
+
+const card =
+document.createElement("div");
+
+card.className =
+"card " +
+(!unlocked ? "locked" : "");
 
 
-  document
-    .getElementById("caseDesc")
-    .textContent =
-      current.desc;
+card.innerHTML = `
+
+<div class="case-number">
+
+CASE #${String(c.id).padStart(3,"0")}
+
+</div>
 
 
-  document
-    .getElementById("suspects")
-    .innerHTML =
-      current.suspects
-        .map(
-          s => `
+<div class="case-title">
 
-            <button
-              class="suspect"
-              onclick="selectSuspect('${s}')">
+${unlocked ? "🔓" : "🔒"}
+${c.title}
 
-              ${s}
-
-            </button>
-
-          `
-        )
-        .join("");
+</div>
 
 
-  document
-    .getElementById("evidence")
-    .innerHTML =
-      current.evidence
-        .map(
-          e => `
+<div class="difficulty">
 
-            <div class="evidence">
+${c.difficulty}
 
-              🔎 ${e}
-
-            </div>
-
-          `
-        )
-        .join("");
+</div>
 
 
-  document
-    .getElementById("chat")
-    .innerHTML = `
+<p>
 
-      <div class="msg system">
+${
+unlocked
+? c.description
+: "Solve the previous case to unlock this case."
+}
 
-        CASE OPENED.
+</p>
 
-        You have unlimited questions.
 
-        I won't reveal the solution
-        unless you uncover it.
+${
+solved
+? '<div class="small">✅ CASE SOLVED</div>'
+: ""
+}
 
-      </div>
 
-    `;
+<button
+class="play"
+${unlocked ? "" : "disabled"}
+onclick="startCase(${c.id})">
+
+${
+solved
+? "▶ Replay Case"
+: unlocked
+? "▶ Play Case"
+: "🔒 Locked"
+}
+
+</button>
+
+`;
+
+grid.appendChild(card);
+
+});
+
+updateStats();
+
+renderAchievements();
+
+renderProfile();
 
 }
 
 
-function selectSuspect(s) {
+/* =========================
+   TABS
+========================= */
 
-  selected = s;
+function showTab(id,button){
 
-
-  addMsg(
-    "system",
-    `You are now questioning <b>${s}</b>. Ask anything.`
-  );
-
-}
-
-
-function addMsg(type, text) {
-
-  const c =
-    document.getElementById("chat");
+[
+"cases",
+"achievements",
+"profile"
+].forEach(x=>{
+document
+.getElementById(x)
+.classList.add("hidden");
+});
 
 
-  const d =
-    document.createElement("div");
+document
+.getElementById(id)
+.classList.remove("hidden");
 
 
-  d.className =
-    "msg " + type;
+document
+.querySelectorAll(".tabs button")
+.forEach(b=>{
+b.classList.remove("active");
+});
 
 
-  d.innerHTML =
-    text;
-
-
-  c.appendChild(d);
-
-
-  c.scrollTop =
-    c.scrollHeight;
+button.classList.add("active");
 
 }
 
 
-function ask() {
+/* =========================
+   START CASE
+========================= */
 
-  const input =
-    document.getElementById("question");
+function startCase(id){
 
+currentCase =
+cases.find(c=>c.id===id);
 
-  const q =
-    input.value.trim();
+selectedSuspect = null;
 
+discoveredEvidence = [];
 
-  if (!q)
-    return;
+document
+.getElementById("library")
+.classList.add("hidden");
 
-
-  addMsg(
-    "you",
-    q
-  );
-
-
-  input.value = "";
-
-
-  if (!selected) {
-
-    addMsg(
-      "system",
-      "Choose a suspect first."
-    );
-
-    return;
-
-  }
+document
+.getElementById("investigation")
+.classList.remove("hidden");
 
 
-  const fact =
-    current.facts.find(
-      x => x[0] === selected
-    );
+document.getElementById("caseTitle").textContent =
+`🕵️ Case #${String(id).padStart(3,"0")} — ${currentCase.title}`;
 
 
-  let answer =
-    fact
-      ? fact[1]
-      : "I don't have anything useful to add.";
+document.getElementById("caseDescription").textContent =
+currentCase.description;
 
 
-  const low =
-    q.toLowerCase();
+renderSuspects();
+
+renderEvidence();
 
 
-  if (
-    low.includes("where") ||
-    low.includes("when") ||
-    low.includes("time")
-  ) {
+document.getElementById("chat").innerHTML = `
 
-    answer =
-      fact
-        ? fact[1]
-        : "I was around the house.";
+<div class="msg system">
 
-  }
+🗂️ <b>CASE OPENED</b><br><br>
 
+You have unlimited questions.<br>
 
-  if (
-    low.includes("did you") ||
-    low.includes("take") ||
-    low.includes("steal")
-  ) {
+Interview suspects, inspect evidence,
+build your timeline, and make your final accusation
+when you're ready.
 
-    answer =
-      fact
-        ? fact[1] +
-          " I didn't take anything."
-        : "No, I didn't take it.";
+</div>
 
-  }
-
-
-  if (
-    low.includes("who")
-  ) {
-
-    answer =
-      fact
-        ? fact[1] +
-          " I noticed other people moving around, but I can't say who did it."
-        : "I don't know.";
-
-  }
-
-
-  addMsg(
-    "npc",
-    `<b>${selected}:</b> ${answer}`
-  );
+`;
 
 }
 
 
-function accuse() {
+/* =========================
+   SUSPECTS
+========================= */
 
-  openModal(`
+function renderSuspects(){
 
-    <h2>⚠️ Final Accusation</h2>
+const container =
+document.getElementById("suspects");
 
-    <p>
-      Who do you accuse of being responsible?
-    </p>
-
-
-    ${
-      current.suspects
-        .map(
-          s => `
-
-            <button
-              class="choice"
-              onclick="finish('${s}')">
-
-              ${s}
-
-            </button>
-
-          `
-        )
-        .join("")
-    }
+container.innerHTML = "";
 
 
-    <button
-      class="choice"
-      onclick="closeModal()">
+Object.keys(currentCase.facts)
+.forEach(name=>{
 
-      Cancel
+const button =
+document.createElement("button");
 
-    </button>
+button.className =
+"suspect" +
+(selectedSuspect===name
+? " selected"
+: "");
 
-  `);
+button.textContent =
+"👤 " + name;
+
+button.onclick = ()=>{
+selectedSuspect = name;
+renderSuspects();
+
+addMessage(
+"system",
+`You are now questioning <b>${name}</b>.`
+);
+
+};
+
+container.appendChild(button);
+
+});
 
 }
 
 
-function finish(name) {
+/* =========================
+   EVIDENCE
+========================= */
 
-  closeModal();
+function renderEvidence(){
 
+const container =
+document.getElementById("evidence");
 
-  if (
-    name === current.culprit
-  ) {
-
-    if (
-      !state.solved.includes(
-        current.id
-      )
-    ) {
-
-      state.solved.push(
-        current.id
-      );
-
-      state.xp += 100;
-
-      save();
-
-    }
+container.innerHTML = "";
 
 
-    openModal(`
+currentCase.evidence.forEach(
+(e,index)=>{
 
-      <h2>🏆 CASE SOLVED!</h2>
+const found =
+discoveredEvidence.includes(index);
 
-      <p>
+const div =
+document.createElement("div");
 
-        <b>
-          You accused ${name}
-          — and you were correct.
-        </b>
-
-      </p>
-
-
-      <p>
-        ${current.solution}
-      </p>
+div.className =
+"evidence " +
+(found ? "evidence-found" : "");
 
 
-      <button
-        class="choice success"
-        onclick="closeModal();backToLibrary()">
-
-        🔓 Continue
-
-      </button>
-
-    `);
-
-  }
+div.innerHTML =
+found
+? "🔎 " + e
+: "🔒 Evidence clue #" + (index+1) + " — Investigate to reveal";
 
 
-  else {
+div.onclick = ()=>{
 
-    state.xp =
-      Math.max(
-        0,
-        state.xp - 10
-      );
+if(!found){
 
+discoveredEvidence.push(index);
 
-    save();
+renderEvidence();
 
+addMessage(
+"system",
+`🔎 <b>Evidence discovered:</b> ${e}`
+);
 
-    openModal(`
+}
 
-      <h2>
-        🚨 WRONG ACCUSATION
-      </h2>
-
-
-      <p>
-        ${name} wasn't responsible.
-      </p>
+};
 
 
-      <p>
-        ⚠️ Mini-puzzle penalty:
-      </p>
+container.appendChild(div);
+
+});
 
 
-      <p>
-
-        <b>
-
-          I have keys but open no locks.
-
-          I have space but no room.
-
-          You can enter,
-          but you can't go inside.
-
-          What am I?
-
-        </b>
-
-      </p>
+const percent =
+Math.round(
+(discoveredEvidence.length /
+currentCase.evidence.length) * 100
+);
 
 
-      <button
-        class="choice"
-        onclick="penalty('A')">
-
-        A. Keyboard
-
-      </button>
-
-
-      <button
-        class="choice"
-        onclick="penalty('B')">
-
-        B. House
-
-      </button>
-
-
-      <button
-        class="choice"
-        onclick="penalty('C')">
-
-        C. Car
-
-      </button>
-
-
-      <button
-        class="choice"
-        onclick="penalty('D')">
-
-        D. Map
-
-      </button>
-
-    `);
-
-  }
+document
+.getElementById("evidenceProgress")
+.style.width =
+percent + "%";
 
 }
 
 
-function penalty(x) {
+/* =========================
+   QUESTIONING
+========================= */
 
-  if (
-    x === "A"
-  ) {
+function askQuestion(){
 
-    state.xp += 10;
+const input =
+document.getElementById("questionInput");
 
-    save();
-
-
-    openModal(`
-
-      <h2>
-        🧩 Penalty Complete!
-      </h2>
+const question =
+input.value.trim();
 
 
-      <p>
-        Correct — a keyboard.
-      </p>
+if(!question)
+return;
 
 
-      <button
-        class="choice"
-        onclick="closeModal()">
-
-        Return to case
-
-      </button>
-
-    `);
-
-  }
+addMessage(
+"you",
+question
+);
 
 
-  else {
-
-    openModal(`
-
-      <h2>
-        ❌ Not quite!
-      </h2>
+input.value = "";
 
 
-      <p>
-        Try again.
-      </p>
+if(!selectedSuspect){
 
+addMessage(
+"system",
+"Choose a suspect before asking a question."
+);
 
-      <button
-        class="choice"
-        onclick="closeModal()">
-
-        Back
-
-      </button>
-
-    `);
-
-  }
+return;
 
 }
 
 
-function openModal(x) {
-
-  document
-    .getElementById("modalbox")
-    .innerHTML = x;
-
-
-  document
-    .getElementById("modal")
-    .classList
-    .remove("hidden");
-
-}
+const answer =
+generateAnswer(
+selectedSuspect,
+question
+);
 
 
-function closeModal() {
+setTimeout(()=>{
 
-  document
-    .getElementById("modal")
-    .classList
-    .add("hidden");
+addMessage(
+"npc",
+`<b>${selectedSuspect}:</b> ${answer}`
+);
+
+},250);
 
 }
 
 
-function backToLibrary() {
+function generateAnswer(name,question){
 
-  document
-    .getElementById("investigation")
-    .classList
-    .add("hidden");
+const fact =
+currentCase.facts[name];
 
 
-  document
-    .getElementById("library")
-    .classList
-    .remove("hidden");
+const q =
+question.toLowerCase();
 
 
-  renderLibrary();
+if(
+q.includes("where") ||
+q.includes("location") ||
+q.includes("place")
+){
+
+return fact;
 
 }
 
 
-renderLibrary();
+if(
+q.includes("when") ||
+q.includes("time") ||
+q.includes("what time")
+){
+
+return fact +
+" That's where I remember being during the important part of the timeline.";
+
+}
+
+
+if(
+q.includes("who") ||
+q.includes("saw") ||
+q.includes("see")
+){
+
+return fact +
+" I did notice other people moving around, but I don't want to accuse anyone without proof.";
+
+}
+
+
+if(
+q.includes("why") ||
+q.includes("reason")
+){
+
+return fact +
+" That's all I can tell you about my reason for being there.";
+
+}
+
+
+if(
+q.includes("phone") ||
+q.includes("backpack") ||
+q.includes("key") ||
+q.includes("headphone") ||
+q.includes("text") ||
+q.includes("door") ||
+q.includes("evidence") ||
+q.includes("item")
+){
+
+return fact +
+" I didn't take or hide anything.";
+
+}
+
+
+if(
+q.includes("lie") ||
+q.includes("lying") ||
+q.includes("truth")
+){
+
+return "I'm telling you what I remember. If you think I'm lying, you'll need to prove it.";
+
+}
+
+
+return fact;
+
+}
+
+
+function addMessage(type,text){
+
+const chat =
+document.getElementById("chat");
+
+const message =
+document.createElement("div");
+
+message.className =
+"msg " + type;
+
+message.innerHTML =
+text;
+
+chat.appendChild(message);
+
+chat.scrollTop =
+chat.scrollHeight;
+
+}
+
+
+/* =========================
+   ACCUSATION
+========================= */
+
+function makeAccusation(){
+
+if(!currentCase)
+return;
+
+
+let html = `
+
+<h2>⚠️ Final Accusation</h2>
+
+<p>
+
+You've investigated the case.
+
+Who do you believe is responsible?
+
+</p>
+
+`;
+
+
+Object.keys(currentCase.facts)
+.forEach(name=>{
+
+html += `
+
+<button
+class="choice"
+onclick="submitAccusation('${name}')">
+
+👤 ${name}
+
+</button>
+
+`;
+
+});
+
+
+html += `
+
+<button
+class="choice"
+onclick="closeModal()">
+
+Cancel
+
+</button>
+
+`;
+
+
+openModal(html);
+
+}
+
+
+function submitAccusation(name){
+
+closeModal();
+
+
+if(
+name === currentCase.culprit
+){
+
+solveCase();
+
+}else{
+
+wrongAccusation(name);
+
+}
+
+}
+
+
+/* =========================
+   SOLVE CASE
+========================= */
+
+function solveCase(){
+
+const alreadySolved =
+saveData.solved.includes(
+currentCase.id
+);
+
+
+if(!alreadySolved){
+
+saveData.solved.push(
+currentCase.id
+);
+
+saveData.xp += 100;
+
+}
+
+
+if(
+!alreadySolved &&
+currentCase.id === 1
+){
+
+unlockAchievement(
+"first"
+);
+
+}
+
+
+if(
+saveData.solved.length >= 5
+){
+
+unlockAchievement(
+"five"
+);
+
+}
+
+
+if(
+saveData.solved.length >= 10
+){
+
+unlockAchievement(
+"ten"
+);
+
+}
+
+
+if(
+saveData.solved.length >= 20
+){
+
+unlockAchievement(
+"twenty"
+);
+
+}
+
+
+saveGame();
+
+
+openModal(`
+
+<h2>🏆 CASE SOLVED!</h2>
+
+<p>
+
+You correctly identified
+<b>${currentCase.culprit}</b>.
+
+</p>
+
+
+<div class="panel">
+
+<b>What happened?</b>
+
+<p>
+${currentCase.solution}
+</p>
+
+</div>
+
+
+<p>
+
+⭐ +100 XP
+
+</p>
+
+
+${
+!alreadySolved &&
+currentCase.id < cases.length
+? `<p>🔓 <b>Case #${currentCase.id+1} is now unlocked!</b></p>`
+: ""
+}
+
+
+<button
+class="choice success"
+onclick="closeModal();backToCases()">
+
+🗂️ Return to Case Files
+
+</button>
+
+`);
+
+}
+
+
+/* =========================
+   WRONG ACCUSATION
+========================= */
+
+function wrongAccusation(name){
+
+saveData.wrong++;
+
+saveData.xp =
+Math.max(
+0,
+saveData.xp - 10
+);
+
+saveGame();
+
+
+openModal(`
+
+<h2>🚨 WRONG ACCUSATION</h2>
+
+<p>
+
+<b>${name}</b> is not the person responsible.
+
+</p>
+
+
+<p>
+
+⚠️ You've triggered a penalty puzzle.
+
+Solve it to return to the investigation.
+
+</p>
+
+
+<hr>
+
+
+<p>
+
+<b>
+
+I have keys but open no locks.<br>
+I have space but no room.<br>
+You can enter, but you can't go inside.
+
+</b>
+
+</p>
+
+
+<button
+class="choice"
+onclick="penaltyAnswer('keyboard')">
+
+A. Keyboard
+
+</button>
+
+
+<button
+class="choice"
+onclick="penaltyAnswer('house')">
+
+B. House
+
+</button>
+
+
+<button
+class="choice"
+onclick="penaltyAnswer('car')">
+
+C. Car
+
+</button>
+
+
+<button
+class="choice"
+onclick="penaltyAnswer('map')">
+
+D. Map
+
+</button>
+
+`);
+
+}
+
+
+function penaltyAnswer(answer){
+
+if(answer==="keyboard"){
+
+saveData.xp += 10;
+
+saveGame();
+
+
+openModal(`
+
+<h2>🧩 PENALTY COMPLETE</h2>
+
+<p>
+
+Correct! The answer is
+<b>keyboard</b>.
+
+</p>
+
+
+<p>
+
+You may continue investigating.
+
+</p>
+
+
+<button
+class="choice success"
+onclick="closeModal()">
+
+🔎 Return to Investigation
+
+</button>
+
+`);
+
+}else{
+
+openModal(`
+
+<h2>❌ Not quite!</h2>
+
+<p>
+
+That's not the answer.
+
+</p>
+
+
+<button
+class="choice"
+onclick="closeModal()">
+
+Try Again
+
+</button>
+
+`);
+
+}
+
+}
+
+
+/* =========================
+   ACHIEVEMENTS
+========================= */
+
+function unlockAchievement(id){
+
+if(
+!saveData.achievements.includes(id)
+){
+
+saveData.achievements.push(id);
+
+}
+
+}
+
+
+function renderAchievements(){
+
+const section =
+document.getElementById("achievements");
+
+const first =
+saveData.achievements.includes("first");
+
+const five =
+saveData.achievements.includes("five");
+
+const ten =
+saveData.achievements.includes("ten");
+
+const twenty =
+saveData.achievements.includes("twenty");
+
+
+section.innerHTML = `
+
+<div class="case-grid">
+
+<div class="card">
+
+<h2>
+${first ? "🏆" : "🔒"}
+First Investigation
+</h2>
+
+<p>
+Solve your first case.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h2>
+${five ? "🏆" : "🔒"}
+Five Cases
+</h2>
+
+<p>
+Solve five cases.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h2>
+${ten ? "🏆" : "🔒"}
+Elite Investigator
+</h2>
+
+<p>
+Solve ten cases.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h2>
+${twenty ? "🏆" : "🔒"}
+Case Master
+</h2>
+
+<p>
+Solve all twenty cases.
+</p>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+
+/* =========================
+   PROFILE
+========================= */
+
+function renderProfile(){
+
+const section =
+document.getElementById("profile");
+
+
+const completion =
+Math.round(
+(saveData.solved.length /
+cases.length) * 100
+);
+
+
+section.innerHTML = `
+
+<div class="case-grid">
+
+<div class="card">
+
+<h2>📊 Detective Profile</h2>
+
+<p>
+
+<b>Rank:</b>
+${getRank()}
+
+</p>
+
+
+<p>
+
+<b>Cases solved:</b>
+${saveData.solved.length}
+/
+${cases.length}
+
+</p>
+
+
+<p>
+
+<b>XP:</b>
+${saveData.xp}
+
+</p>
+
+
+<p>
+
+<b>Wrong accusations:</b>
+${saveData.wrong}
+
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h2>📈 Case Progress</h2>
+
+<p>
+${completion}% complete
+</p>
+
+<div class="progress">
+
+<div
+class="progress-bar"
+style="width:${completion}%">
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+function backToCases(){
+
+document
+.getElementById("investigation")
+.classList.add("hidden");
+
+document
+.getElementById("library")
+.classList.remove("hidden");
+
+renderCases();
+
+}
+
+
+function openModal(html){
+
+document
+.getElementById("modalBox")
+.innerHTML =
+html;
+
+document
+.getElementById("modal")
+.classList.remove("hidden");
+
+}
+
+
+function closeModal(){
+
+document
+.getElementById("modal")
+.classList.add("hidden");
+
+}
+
+
+/* =========================
+   START
+========================= */
+
+renderCases();
+
+updateStats();
 
 </script>
 
 </body>
 </html>
+  
+     
+
+
+  
